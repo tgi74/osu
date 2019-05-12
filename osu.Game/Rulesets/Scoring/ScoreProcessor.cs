@@ -41,6 +41,11 @@ namespace osu.Game.Rulesets.Scoring
         public event Func<ScoreProcessor, bool> FailConditions;
 
         /// <summary>
+        /// True allow failing, false cancels it
+        /// </summary>
+        public event Func<ScoreProcessor, bool> AllowFailConditions;
+
+        /// <summary>
         /// The current total score.
         /// </summary>
         public readonly BindableDouble TotalScore = new BindableDouble { MinValue = 0 };
@@ -141,7 +146,7 @@ namespace osu.Game.Rulesets.Scoring
         /// </summary>
         protected void UpdateFailed()
         {
-            if (HasFailed)
+            if (HasFailed || AllowFailConditions?.Invoke(this) != true)
                 return;
 
             if (!DefaultFailCondition && FailConditions?.Invoke(this) != true)

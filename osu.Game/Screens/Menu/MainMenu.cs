@@ -20,6 +20,7 @@ using osu.Game.Screens.Multi;
 using osu.Game.Screens.Select;
 using osu.Game.Screens.Tournament;
 using osu.Framework.Platform;
+using osu.Game.Screens.Multi.Play;
 
 namespace osu.Game.Screens.Menu
 {
@@ -202,6 +203,11 @@ namespace osu.Game.Screens.Menu
             if (!e.Repeat && e.ControlPressed && e.ShiftPressed && e.Key == Key.D)
             {
                 this.Push(new Drawings());
+                return true;
+            }
+            if (!e.Repeat && e.ControlPressed && e.ShiftPressed && e.Key == Key.P)
+            {
+                this.Push(new PartyPlayer());
                 return true;
             }
 
