@@ -29,6 +29,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "osu.Game.Tournament", "osu.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "osu.Game.Tournament.Tests", "osu.Game.Tournament.Tests\osu.Game.Tournament.Tests.csproj", "{5789E78D-38F9-4072-AB7B-978F34B2C17F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "osu.Game.Tournament.Player", "osu.Game.Tournament.Player\osu.Game.Tournament.Player.csproj", "{27357737-EBD8-4D8F-9E74-E6C7A0686F20}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "osu.Server.Multiplayer", "osu.Server.Multiplayer\osu.Server.Multiplayer.csproj", "{778E4393-1192-4CC4-A52F-76C4336096F7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -87,6 +91,14 @@ Global
 		{5789E78D-38F9-4072-AB7B-978F34B2C17F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5789E78D-38F9-4072-AB7B-978F34B2C17F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5789E78D-38F9-4072-AB7B-978F34B2C17F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{27357737-EBD8-4D8F-9E74-E6C7A0686F20}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27357737-EBD8-4D8F-9E74-E6C7A0686F20}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27357737-EBD8-4D8F-9E74-E6C7A0686F20}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27357737-EBD8-4D8F-9E74-E6C7A0686F20}.Release|Any CPU.Build.0 = Release|Any CPU
+		{778E4393-1192-4CC4-A52F-76C4336096F7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{778E4393-1192-4CC4-A52F-76C4336096F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{778E4393-1192-4CC4-A52F-76C4336096F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{778E4393-1192-4CC4-A52F-76C4336096F7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

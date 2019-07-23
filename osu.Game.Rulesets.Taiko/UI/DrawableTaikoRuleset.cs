@@ -18,6 +18,7 @@ using osu.Game.Configuration;
 using osu.Game.Input.Handlers;
 using osu.Game.Replays;
 using osu.Game.Rulesets.Mods;
+using osu.Game.Rulesets.Replays;
 using osu.Game.Rulesets.UI.Scrolling;
 
 namespace osu.Game.Rulesets.Taiko.UI
@@ -88,6 +89,12 @@ namespace osu.Game.Rulesets.Taiko.UI
         public override PlayfieldAdjustmentContainer CreatePlayfieldAdjustmentContainer() => new TaikoPlayfieldAdjustmentContainer();
 
         protected override PassThroughInputManager CreateInputManager() => new TaikoInputManager(Ruleset.RulesetInfo);
+
+        public override ReplayFrame GenerateFrame => new TaikoReplayFrame
+        {
+            Actions = (KeyBindingInputManager as TaikoInputManager)?.KeyBindingContainer.PressedActions.ToList(),
+            Time = Playfield.HitObjectContainer.Clock.CurrentTime
+        };
 
         protected override Playfield CreatePlayfield() => new TaikoPlayfield(Beatmap.ControlPointInfo);
 

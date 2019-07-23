@@ -23,6 +23,7 @@ using osu.Game.Input.Handlers;
 using osu.Game.Overlays;
 using osu.Game.Replays;
 using osu.Game.Rulesets.Configuration;
+using osu.Game.Rulesets.Replays;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Scoring;
 using osu.Game.Screens.Play;
@@ -40,11 +41,6 @@ namespace osu.Game.Rulesets.UI
         /// The selected variant.
         /// </summary>
         public virtual int Variant => 0;
-
-        /// <summary>
-        /// The key conversion input manager for this DrawableRuleset.
-        /// </summary>
-        public PassThroughInputManager KeyBindingInputManager;
 
         public override double GameplayStartTime => Objects.First().StartTime - 2000;
 
@@ -333,6 +329,11 @@ namespace osu.Game.Rulesets.UI
     public abstract class DrawableRuleset : CompositeDrawable
     {
         /// <summary>
+        /// The key conversion input manager for this DrawableRuleset.
+        /// </summary>
+        public PassThroughInputManager KeyBindingInputManager;
+
+        /// <summary>
         /// Whether a replay is currently loaded.
         /// </summary>
         public readonly BindableBool HasReplayLoaded = new BindableBool();
@@ -381,6 +382,11 @@ namespace osu.Game.Rulesets.UI
         /// The currently loaded replay. Usually null in the case of a local player.
         /// </summary>
         public Score ReplayScore { get; protected set; }
+
+        /// <summary>
+        /// Generates a Frame of the current Gameplay state
+        /// </summary>
+        public virtual ReplayFrame GenerateFrame => null;
 
         /// <summary>
         /// The cursor being displayed by the <see cref="Playfield"/>. May be null if no cursor is provided.

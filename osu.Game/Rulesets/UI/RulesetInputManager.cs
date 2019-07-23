@@ -32,7 +32,7 @@ namespace osu.Game.Rulesets.UI
             return new RulesetInputManagerInputState<T>(state.Mouse, state.Keyboard, state.Joystick);
         }
 
-        protected readonly KeyBindingContainer<T> KeyBindingContainer;
+        public readonly KeyBindingContainer<T> KeyBindingContainer;
 
         protected override Container<Drawable> Content => content;
 

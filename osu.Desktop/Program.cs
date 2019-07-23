@@ -4,6 +4,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using osu.Framework;
@@ -12,6 +13,7 @@ using osu.Framework.Logging;
 using osu.Framework.Platform;
 using osu.Game.IPC;
 using osu.Game.Tournament;
+using osu.Game.Tournament.Player;
 
 namespace osu.Desktop
 {
@@ -23,7 +25,7 @@ namespace osu.Desktop
             // Back up the cwd before DesktopGameHost changes it
             var cwd = Environment.CurrentDirectory;
 
-            using (DesktopGameHost host = Host.GetSuitableHost(@"osu", true))
+            using (DesktopGameHost host = Host.GetSuitableHost(@"osu", args.FirstOrDefault() != "--tournament-player"))
             {
                 host.ExceptionThrown += handleException;
 
@@ -50,6 +52,10 @@ namespace osu.Desktop
 
                         case "--tournament":
                             host.Run(new TournamentGame());
+                            break;
+
+                        case "--tournament-player":
+                            host.Run(new TournamentPlayerGame(Assembly.GetExecutingAssembly().GetManifestResourceStream(typeof(Program), "lazer.ico")));
                             break;
                     }
                 }

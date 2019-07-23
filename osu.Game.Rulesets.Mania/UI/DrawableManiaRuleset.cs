@@ -21,6 +21,7 @@ using osu.Game.Rulesets.Mania.Scoring;
 using osu.Game.Rulesets.Mods;
 using osu.Game.Rulesets.Objects.Drawables;
 using osu.Game.Rulesets.Objects.Types;
+using osu.Game.Rulesets.Replays;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Rulesets.UI;
 using osu.Game.Rulesets.UI.Scrolling;
@@ -99,6 +100,12 @@ namespace osu.Game.Rulesets.Mania.UI
         public override int Variant => (int)(Beatmap.Stages.Count == 1 ? PlayfieldType.Single : PlayfieldType.Dual) + Beatmap.TotalColumns;
 
         protected override PassThroughInputManager CreateInputManager() => new ManiaInputManager(Ruleset.RulesetInfo, Variant);
+
+        public override ReplayFrame GenerateFrame => new ManiaReplayFrame
+        {
+            Actions = (KeyBindingInputManager as ManiaInputManager)?.KeyBindingContainer.PressedActions.ToList(),
+            Time = Playfield.HitObjectContainer.Clock.CurrentTime
+        };
 
         public override DrawableHitObject<ManiaHitObject> CreateDrawableRepresentation(ManiaHitObject h)
         {

@@ -13,6 +13,7 @@ using osu.Game.Rulesets.Catch.Replays;
 using osu.Game.Rulesets.Catch.Scoring;
 using osu.Game.Rulesets.Mods;
 using osu.Game.Rulesets.Objects.Drawables;
+using osu.Game.Rulesets.Replays;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Rulesets.UI;
 using osu.Game.Rulesets.UI.Scrolling;
@@ -41,6 +42,13 @@ namespace osu.Game.Rulesets.Catch.UI
         public override PlayfieldAdjustmentContainer CreatePlayfieldAdjustmentContainer() => new CatchPlayfieldAdjustmentContainer();
 
         protected override PassThroughInputManager CreateInputManager() => new CatchInputManager(Ruleset.RulesetInfo);
+
+        public override ReplayFrame GenerateFrame => new CatchReplayFrame
+        {
+            Position = ((CatchPlayfield)Playfield).CatcherArea.MovableCatcher.Position.X,
+            Dashing = ((CatchPlayfield)Playfield).CatcherArea.MovableCatcher.HyperDashing,
+            Time = Playfield.HitObjectContainer.Clock.CurrentTime
+        };
 
         public override DrawableHitObject<CatchHitObject> CreateDrawableRepresentation(CatchHitObject h)
         {

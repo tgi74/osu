@@ -15,6 +15,7 @@ using osu.Game.Rulesets.Osu.Objects;
 using osu.Game.Rulesets.Osu.Objects.Drawables;
 using osu.Game.Rulesets.Osu.Replays;
 using osu.Game.Rulesets.Osu.Scoring;
+using osu.Game.Rulesets.Replays;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Rulesets.UI;
 using osu.Game.Screens.Play;
@@ -58,6 +59,13 @@ namespace osu.Game.Rulesets.Osu.UI
         }
 
         protected override ReplayInputHandler CreateReplayInputHandler(Replay replay) => new OsuFramedReplayInputHandler(replay);
+
+        public override ReplayFrame GenerateFrame => new OsuReplayFrame
+        {
+            Actions = (KeyBindingInputManager as OsuInputManager)?.KeyBindingContainer.PressedActions.ToList(),
+            Position = Playfield.Cursor.ActiveCursor.Position * OsuPlayfield.BASE_SIZE,
+            Time = Playfield.HitObjectContainer.Clock.CurrentTime
+        };
 
         public override double GameplayStartTime
         {

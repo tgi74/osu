@@ -375,9 +375,11 @@ namespace osu.Game.Screens.Play
 
         private FailAnimation failAnimation;
 
+        protected virtual bool StopPlayingWhenFailed => true;
+
         private bool onFail()
         {
-            if (Mods.Value.OfType<IApplicableFailOverride>().Any(m => !m.AllowFail))
+            if (Mods.Value.OfType<IApplicableFailOverride>().Any(m => !m.AllowFail) || !StopPlayingWhenFailed)
                 return false;
 
             HasFailed = true;
